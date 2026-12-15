@@ -30,8 +30,8 @@ modules:
       - type: archive
         only-arches:
           - x86_64
-        url: https://www.aloxbook.com/downloads/flatpak/AloxBook-2.6.0-linux-x64.tar.xz
-        sha256: a58680bfd630681e3b40be7004c78941b7d01b63f006192a0212956b18c14637
+        url: https://www.aloxbook.com/downloads/flatpak/AloxBook-2.6.1-linux-x64.tar.xz
+        sha256: 5e3c60af46924b69f915111d73170045f838723d6bc38ea3d1ce97699c781c43
         strip-components: 0
         x-checker-data:
           type: json
@@ -43,8 +43,8 @@ modules:
       - type: archive
         only-arches:
           - aarch64
-        url: https://www.aloxbook.com/downloads/flatpak/AloxBook-2.6.0-linux-arm64.tar.xz
-        sha256: 3a1df53a7b0549ad734d8c6aba1f9deadfe91f5bf8acc4126430dcf402d671f3
+        url: https://www.aloxbook.com/downloads/flatpak/AloxBook-2.6.1-linux-arm64.tar.xz
+        sha256: 650a88ef8b1739f0c48f465a502b9b277bcf4e7d5cbca1039cbe025584590942
         strip-components: 0
         x-checker-data:
           type: json
