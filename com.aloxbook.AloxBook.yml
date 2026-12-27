@@ -26,6 +26,7 @@ modules:
       - install -Dm644 com.aloxbook.AloxBook.desktop /app/share/applications/com.aloxbook.AloxBook.desktop
       - install -Dm644 com.aloxbook.AloxBook.metainfo.xml /app/share/metainfo/com.aloxbook.AloxBook.metainfo.xml
       - install -Dm644 com.aloxbook.AloxBook.mime.xml /app/share/mime/packages/com.aloxbook.AloxBook.mime.xml
+      - install -Dm644 fonts-local.conf /app/etc/fonts/local.conf
     sources:
       - type: archive
         only-arches:
@@ -51,3 +52,20 @@ modules:
           url: https://www.aloxbook.com/releases/flathub-latest.json
           version-query: .version
           url-query: .sources.aarch64.url
+
+      # Exclude web fonts. Chrome and Brave cache them without a family name,
+      # Flatpak shares that cache with the sandbox, and Skia then hangs at
+      # startup. The runtime's fontconfig loads /app/etc/fonts/local.conf.
+      - type: inline
+        dest-filename: fonts-local.conf
+        contents: |
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+          <fontconfig>
+            <selectfont>
+              <rejectfont>
+                <glob>*.woff</glob>
+                <glob>*.woff2</glob>
+              </rejectfont>
+            </selectfont>
+          </fontconfig>
